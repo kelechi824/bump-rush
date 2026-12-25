@@ -40,7 +40,7 @@
   if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)return stop('Open your invite link in a recent version of Chrome, Safari, Firefox or Edge.')
   const keyBytes=Uint8Array.from(location.hash.slice(1).match(/../g),h=>parseInt(h,16))
   try{
-    const res=await fetch('race.bin?v=bd96b3a4e448',{referrerPolicy:'no-referrer'})
+    const res=await fetch('race.bin?v=5217a1eca94d',{referrerPolicy:'no-referrer'})
     if(!res.ok)throw Error('Could not load bundle')
     const reader=res.body.getReader(),chunks=[]
     let loaded=0
@@ -62,8 +62,8 @@
     bar.value=.97
     msg.textContent='Getting your racers ready…'
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
-    const {room,styles,script}=await new Response(stream).json()
-    const main=document.createElement('main');main.id='game';main.dataset.room=room
+    const {room,bus,styles,script}=await new Response(stream).json()
+    const main=document.createElement('main');main.id='game';main.dataset.room=room;main.dataset.bus=bus
     const style=document.createElement('style');style.textContent=styles;document.head.append(style)
     const bundle=document.createElement('script');bundle.textContent=script
     main.innerHTML='<p id="loading">Getting your racers ready…</p>'
