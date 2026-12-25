@@ -40,7 +40,7 @@
   if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)return stop('Open your invite link in a recent version of Chrome, Safari, Firefox or Edge.')
   const keyBytes=Uint8Array.from(location.hash.slice(1).match(/../g),h=>parseInt(h,16))
   try{
-    const res=await fetch('race.bin?v=c0fb8edfb69c',{referrerPolicy:'no-referrer'})
+    const res=await fetch('race.bin?v=1938ca8b06f5',{referrerPolicy:'no-referrer'})
     if(!res.ok)throw Error('Could not load bundle')
     const reader=res.body.getReader(),chunks=[]
     let loaded=0
