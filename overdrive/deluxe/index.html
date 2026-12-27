@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111535"><title>Bump Rush 3D Deluxe | Sky Cup</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect width='56' height='56' rx='12' fill='%23101b3c'/%3E%3Cpath d='M5 43L18 13H30L17 43ZM22 43L35 13H47L34 43Z' fill='%23ff683b'/%3E%3C/svg%3E">
+<style id="welcome">
+*{box-sizing:border-box}body{margin:0;background:#0d1230;color:#fff;font-family:system-ui,sans-serif}
+#boot{min-height:100dvh;display:grid;place-content:center;text-align:center;padding:7vw;background:radial-gradient(ellipse at 65% 32%,#174881,transparent 65%),repeating-linear-gradient(117deg,transparent 0 95px,#ffffff04 95px 115px),#101537}
+#boot div{letter-spacing:.32em;font-weight:900;font-size:clamp(13px,1.3vw,22px);color:#64feea}
+#boot b{font:italic 1000 clamp(35px,10vw,150px)/1.15 system-ui;letter-spacing:-.06em;text-shadow:0 .05em #ff6237}
+#boot progress{width:min(380px,76vw);margin:2.6rem auto 1rem;height:.6rem;border:none;accent-color:#ff784a;border-radius:8px;overflow:hidden}
+#boot p{max-width:34rem;justify-self:center;color:#e0f4ff;font-weight:550}
+#boot button{font:inherit;background:#ff6533;color:#111936;border:0;border-radius:9px;padding:.8em 1.5em;margin:auto;cursor:pointer}
+</style></head>
+<body><div id="boot" role="status"><div>BUMP RUSH</div><b>3D DELUXE</b><progress max="1" value="0"></progress><p>Loading Sky Cup…</p><button hidden>Try again</button></div>
+<script type="module">
+const boot=document.querySelector('#boot'),msg=boot.querySelector('p'),bar=boot.querySelector('progress'),btn=boot.querySelector('button')
+function stop(reason,retry=false){msg.textContent=reason;bar.hidden=true;btn.hidden=!retry}
+btn.onclick=()=>location.reload()
+window.addEventListener('hashchange',()=>location.reload())
+async function load(){
+ const fragment=location.hash.slice(1)
+ if(!/^[0-9a-f]{32}(?:\.[0-9A-F]{12}\.[BC][TF])?$/.test(fragment))return stop('Open the full Deluxe link from your teammate, including the part after #.')
+ if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)return stop('Open the invite in a current version of Chrome, Safari, Firefox or Edge.')
+ try{
+   const res=await fetch('race.bin?v=bcdc97281eca59',{referrerPolicy:'no-referrer',credentials:'omit'})
+   if(!res.ok)throw Error('Loading')
+   const data=new Uint8Array(8329358),reader=res.body.getReader()
+   let offset=0
+   while(true){
+     const {value,done}=await reader.read();if(done)break
+     data.set(value,offset);offset+=value.length;bar.value=offset/data.length*.89
+   }
+   if(offset!==data.length)throw Error('Incomplete')
+   const key=await crypto.subtle.importKey('raw',Uint8Array.from(fragment.slice(0,32).match(/../g),p=>parseInt(p,16)),'AES-GCM',false,['decrypt'])
+   let payload
+   try{payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.subarray(12))}
+   catch{return stop('This link does not match the game. Open your team’s full Deluxe invite again.',true)}
+   msg.textContent='Starting Sky Cup…';bar.value=.93
+   const stream=new Blob([payload]).stream().pipeThrough(new DecompressionStream('gzip'))
+   const html=await new Response(stream).text()
+   const doc=new DOMParser().parseFromString(html,'text/html')
+   const source=doc.querySelector('script[type="module"]')
+   if(!source)throw Error('Missing module')
+   source.remove()
+   const mod=document.createElement('script');mod.type='module';mod.textContent=source.textContent
+   document.getElementById('welcome').replaceWith(doc.querySelector('style'))
+   document.body.replaceChildren(...Array.from(doc.body.children))
+   function unsupported(){
+     const cover=document.getElementById('loading')
+     if(cover&&!cover.hidden){cover.textContent='Deluxe needs WebGL 2. Enable hardware acceleration or try an updated browser.'}
+   }
+   mod.onerror=unsupported;window.addEventListener('unhandledrejection',unsupported,{once:true});window.addEventListener('error',unsupported,{once:true})
+   document.body.append(mod)
+ }catch{stop('The game could not finish loading. Check your connection and try again.',true)}
+}
+load()
+</script></body></html>

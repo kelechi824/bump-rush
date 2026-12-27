@@ -23,9 +23,9 @@ async function load(){
  if(!/^[0-9a-f]{32}(?:\.[0-9A-F]{12}\.[BC][TF])?$/.test(fragment))return stop('Open the full Overdrive link from your teammate, including the part after #.')
  if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream)return stop('Open the invite in a current version of Chrome, Safari, Firefox or Edge.')
  try{
-   const res=await fetch('race.bin?v=fca19416ecbd65',{referrerPolicy:'no-referrer',credentials:'omit'})
+   const res=await fetch('race.bin?v=53c182d78c3eff',{referrerPolicy:'no-referrer',credentials:'omit'})
    if(!res.ok)throw Error('Loading')
-   const data=new Uint8Array(15389263),reader=res.body.getReader()
+   const data=new Uint8Array(13345747),reader=res.body.getReader()
    let offset=0
    while(true){
      const {value,done}=await reader.read();if(done)break
