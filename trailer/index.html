@@ -93,7 +93,7 @@ const el=id=>document.getElementById(id)
 const film=el('film'),cover=el('cover'),playNow=el('playNow'),bar=el('load')
 const keyString=location.hash.slice(1)
 const sources={"cover":{"file":"cover.bin","size":396018,"type":"image/jpeg"},"hd":{"file":"hd.bin","size":45425840,"type":"video/mp4"}}
-const launch='2uTSlx3VbqUEj7j/66jNgbeHWdv87dAQu+GUK8zQeVgcHCIXX24zStuiCu0QpDWjJB0J0ZFrSQRbfM1QU/A0PnlB+kzye5BvY2mZEZZK5IoSB3u8/ZOsk8x7Wvs4+gCs+SXeqHikhKKNnP5l82s8gCcni5XrOxA9+kEoMbq2Hux7z+hUX9b4'
+const launch='NfXa2LCsnmlgXI9mtWIKMnSGzygxOtV8KVJ2blkjSGjC7XTVqB2y7ulFjl0LI49p48kWwsqdpZJeSLtkrcKrvaij7g7H4Bj+1rfxiAk0mI6VZkP17rwUd/Y4IdthPzI4+77Px0/VrTWWekCaanEZiRM8hkRlMn6wZnZrP85QFBWOK2+dxi0e'
 let key,wait=false,ready=false
 const note=msg=>{el('feedback').textContent=msg;clearTimeout(note.timer);note.timer=setTimeout(()=>el('feedback').textContent='',3500)}
 const error=(title,help,retry)=>{
