@@ -23,23 +23,19 @@
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 16% 5%,#5124a8aa,transparent 52%),radial-gradient(ellipse at 87% 87%,#2349ad85,transparent 47%),#110e32;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:white}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,#cddaff29 1.2px,transparent 1.8px);background-size:11px 11px;mask-image:linear-gradient(133deg,black,transparent 33%,transparent 75%,black)}
 main{width:min(1130px,92vw,calc((100svh - 178px) * 1.7778));min-width:min(640px,92vw);padding:24px 0}
-header,.actions,.row,.meta{display:flex;align-items:center}
+header,.row,.meta{display:flex;align-items:center}
 header,.row{justify-content:space-between;gap:14px}
 header{padding:0 3px 16px}
 .meta{gap:11px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;font-style:italic}
 .flag{width:33px;height:21px;transform:skewX(-13deg) rotate(-4deg);background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:14px 14px}
-.tools{display:flex;align-items:center;gap:9px}
-.time{font-variant-numeric:tabular-nums;font-weight:800;color:#d8daff;font-size:14px}
-select{font:inherit;font-size:13px;font-weight:800;color:white;background-color:#23224b;border:1px solid #ffffff55;border-radius:9px;padding:5px 8px;cursor:pointer}
 .stage{aspect-ratio:16/9;position:relative;background:#100e2c;border-radius:20px;overflow:hidden;box-shadow:0 22px 68px #0905206e,0 0 0 2px #b7a7ff4f;isolation:isolate}
-button,a,select{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button,a{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;font:inherit;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap;line-height:1;padding:0 20px;height:47px;color:white;border:1px solid #ffffff42;background-color:#ffffff12;border-radius:14px}
 [hidden]{display:none!important}
 button:hover,a:hover{background:#ffffff25}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 button:active,a:active{transform:translateY(2px)}
-button:disabled,a[aria-disabled="true"]{opacity:.55;cursor:progress;pointer-events:none}
-button svg,a svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#playNow svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 video,#cover{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:#100e2c}
 video{object-fit:contain}
 #cover{display:flex;align-items:end;justify-content:center;background-position:center;background-size:cover;padding:0 8px 3%;border-radius:0;transition:opacity .15s}
@@ -55,54 +51,61 @@ video{object-fit:contain}
 .row{padding-top:25px;position:relative}
 h1{font-family:"Arial Black",ui-rounded,system-ui,sans-serif;transform:skewX(-7deg);font-size:clamp(20px,2.7vw,36px);line-height:1.1;font-weight:1000;letter-spacing:-.05em;margin:0}
 h1 span{color:var(--yellow)}
-.actions{gap:12px}
-.primary{background:var(--yellow);border:0;color:var(--ink);box-shadow:0 4px #f39929}
-.primary:hover{background:#fff27e}
+#playNow{height:54px;padding:0 32px;gap:12px;font-size:19px;letter-spacing:-.02em;font-weight:900;color:var(--ink);background:var(--yellow);border:0;box-shadow:0 4px #f39929,0 7px 22px #12093066}
+#playNow:hover{background:#fff27e}
+#playNow:active{box-shadow:0 2px #f39929}
+@media(prefers-reduced-motion:no-preference){
+ #playNow.finish{animation:finish .65s ease-out 2}
+ @keyframes finish{50%{box-shadow:0 4px #f39929,0 0 0 7px #ffe64144}}
+}
 #feedback{position:absolute;top:calc(100% + 8px);right:1px;font-size:14px;color:var(--mint);font-weight:700}
 @media(max-width:820px){
- main{width:94vw;min-width:0} .row{flex-direction:column;align-items:stretch;gap:22px;padding:21px 4px 0} h1{font-size:clamp(20px,6.7vw,32px)}.actions>*{flex:1;padding:0 10px}.actions{gap:10px}
- .stage{border-radius:13px}.meta{font-size:11px;gap:9px}.time{font-size:12px}#play{height:clamp(32px,7.7vw,43px);font-size:clamp(11px,2.4vw,18px);border-radius:10px;gap:7px}#cover{padding-bottom:2.5%}#play:before{border-left-width:.65em}
+ main{width:94vw;min-width:0} .row{flex-direction:column;align-items:stretch;gap:22px;padding:21px 4px 0} h1{font-size:clamp(20px,6.7vw,32px)}#playNow{width:100%;height:52px}
+ .stage{border-radius:13px}.meta{font-size:11px;gap:9px}#play{height:clamp(32px,7.7vw,43px);font-size:clamp(11px,2.4vw,18px);border-radius:10px;gap:7px}#cover{padding-bottom:2.5%}#play:before{border-left-width:.65em}
 }
-@media(max-width:380px){button,a{font-size:13px}.flag{width:25px}select{max-width:91px}}
-@media(max-height:544px) and (orientation:landscape){main{width:min(92vw,calc(100svh * 1.65));min-width:0;padding:9px 0}header{display:none}.row{display:flex;flex-direction:row;align-items:center;gap:6px;padding:14px 0}h1{font-size:18px}.actions>*{font-size:12px;height:37px;padding:0 9px}.actions{gap:7px}}
+@media(max-height:544px) and (orientation:landscape){
+ main{width:min(92vw,calc((100svh - 76px) * 1.7778));min-width:0;padding:9px 0}header{display:none}.row{flex-direction:row;align-items:center;gap:6px;padding:12px 0 0}h1{font-size:clamp(14px,3.9vw,21px)}#playNow{width:auto;font-size:15px;height:40px;padding:0 16px;gap:7px}#playNow svg{width:21px}
+}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div class="meta"><i class="flag" aria-hidden="true"></i>Game trailer</div>
-<div class="tools"><span class="time">1:00</span>
-<select id="quality" aria-label="Video and MP4 quality"><option value="1080">1080p HD</option><option value="720">720p HD</option></select></div>
 </header>
 <div class="stage">
-<video id="film" controls playsinline preload="auto" aria-label="Growth Marketing Mania trailer with on-screen dialogue"></video>
-<button id="cover" hidden aria-label="Play trailer"><span id="play">Play trailer</span><span id="load"></span></button>
+<video id="film" controls controlslist="nodownload" playsinline preload="auto" aria-label="Growth Marketing Mania trailer with on-screen dialogue"></video>
+<button id="cover" hidden aria-label="Watch trailer"><span id="play">Watch trailer</span><span id="load"></span></button>
 <div id="message"><b id="status">Growth Marketing Mania</b><span id="help">Opening the trailer…</span><button id="retry" hidden>Try again</button></div>
 </div>
 <div class="row">
 <h1>Growth Marketing <span>Mania</span></h1>
-<div class="actions" hidden>
-<button class="primary" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5a2 2 0 0 0-2 2v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5M13 3h8v8M21 3 10 14"/></svg><span>Share trailer</span></button>
-<a id="save" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6 9l6 6 6-6M3 16v4h18v-4"/></svg>Save MP4</a>
-</div>
+<a id="playNow" hidden referrerpolicy="no-referrer">
+<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M9 5h10c3.6 0 5 3.3 5.8 7l1 5c.7 3.8-2.7 5-5 2.3l-2.6-3H9.8l-2.6 3c-2.3 2.7-5.7 1.5-5-2.3l1-5C4 8.3 5.4 5 9 5Z"/><path d="M7 10.7h4m-2-2v4m8.7-.8h.1m2.4-2.5h.1"/></svg>
+Play Now
+</a>
 <div id="feedback" role="status"></div>
 </div>
 </main>
 <script>
 'use strict'
 const el=id=>document.getElementById(id)
-const film=el('film'),cover=el('cover'),save=el('save'),share=el('share'),quality=el('quality'),bar=el('load')
+const film=el('film'),cover=el('cover'),playNow=el('playNow'),bar=el('load')
 const keyString=location.hash.slice(1)
-const sources={"720":{"file":"mobile.bin","name":"Growth-Marketing-Mania-Trailer-Mobile.mp4","size":15014344,"type":"video/mp4"},"1080":{"file":"hd.bin","name":"Growth-Marketing-Mania-Trailer.mp4","size":45425840,"type":"video/mp4"},"cover":{"file":"cover.bin","size":396018,"type":"image/jpeg"}}
-let key,wait=false,ready=false,objectUrl,posterUrl,controller,sequence=0
+const sources={"cover":{"file":"cover.bin","size":396018,"type":"image/jpeg"},"hd":{"file":"hd.bin","size":45425840,"type":"video/mp4"}}
+const launch='2uTSlx3VbqUEj7j/66jNgbeHWdv87dAQu+GUK8zQeVgcHCIXX24zStuiCu0QpDWjJB0J0ZFrSQRbfM1QU/A0PnlB+kzye5BvY2mZEZZK5IoSB3u8/ZOsk8x7Wvs4+gCs+SXeqHikhKKNnP5l82s8gCcni5XrOxA9+kEoMbq2Hux7z+hUX9b4'
+let key,wait=false,ready=false
 const note=msg=>{el('feedback').textContent=msg;clearTimeout(note.timer);note.timer=setTimeout(()=>el('feedback').textContent='',3500)}
 const error=(title,help,retry)=>{
   el('status').textContent=title;el('help').textContent=help;el('message').hidden=false;el('retry').hidden=!retry
   cover.hidden=true
 }
 const locked=()=>error('Open the full trailer link','Ask your friend to resend the complete link, including everything after the #.',false)
-async function read(src,progress,signal){
-  const response=await fetch(src.file,{signal,credentials:'omit'})
+function openBytes(bytes){
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12))
+}
+async function read(src,progress){
+  const response=await fetch(src.file,{credentials:'omit'})
   if(!response.ok)throw Error('Video unavailable')
   let bytes
   if(progress&&response.body){
@@ -116,7 +119,7 @@ async function read(src,progress,signal){
     }
     if(offset!==src.size)throw Error('Incomplete video')
   }else bytes=new Uint8Array(await response.arrayBuffer())
-  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12))
+  const clear=await openBytes(bytes)
   return new Blob([clear],{type:src.type})
 }
 async function play(){
@@ -125,42 +128,28 @@ async function play(){
   try{await film.play()}catch(e){if(e.name!=='AbortError')note('Tap play in the video controls.')}
 }
 async function load(){
-  const id=++sequence
-  const value=quality.value,vid=sources[value]
-  if(controller)controller.abort()
-  controller=new AbortController()
-  const signal=controller.signal
-  const resume=film.currentTime||0
-  wait=!film.paused&&!film.ended
-  ready=false;film.pause()
-  if(objectUrl){film.removeAttribute('src');film.load();URL.revokeObjectURL(objectUrl);objectUrl=null}
-  save.removeAttribute('href');save.setAttribute('aria-disabled','true')
-  bar.hidden=false;bar.style.width='0%';el('play').textContent='Play trailer'
+  el('retry').hidden=true
+  el('play').textContent='Watch trailer'
+  wait=false
+  bar.hidden=false
+  bar.style.width='0%'
   try{
-    if(!posterUrl){
-      posterUrl=URL.createObjectURL(await read(sources.cover,null,signal))
-      cover.style.backgroundImage='url('+posterUrl+')'
-      film.poster=posterUrl
+    if(!film.poster){
+      film.poster=URL.createObjectURL(await read(sources.cover))
+      cover.style.backgroundImage='url('+film.poster+')'
     }
-    if(id!==sequence)return
-    el('message').hidden=true;cover.hidden=false;document.querySelector('.actions').hidden=false
-    const mp4=await read(vid,p=>{
-      if(id!==sequence)return
+    el('message').hidden=true
+    cover.hidden=false
+    const mp4=await read(sources.hd,p=>{
       bar.style.width=p+'%'
       if(wait)el('play').textContent='Loading '+p+'%'
-    },signal)
-    if(id!==sequence)return
-    objectUrl=URL.createObjectURL(mp4)
-    save.href=objectUrl;save.download=vid.name;save.title='Save '+value+'p MP4 ('+Math.round(vid.size/1000000)+' MB)'
-    save.removeAttribute('aria-disabled')
-    bar.hidden=true;film.src=objectUrl
-    if(resume>0&&resume<59.8)film.currentTime=resume
+    })
+    film.src=URL.createObjectURL(mp4)
+    bar.hidden=true
     ready=true
     if(wait)play()
-  }catch(e){
-    if(id!==sequence||e.name==='AbortError')return
-    if(!posterUrl&&e.name==='OperationError')locked()
-    else error('Couldn’t load the trailer','Check your connection and try again.',true)
+  }catch{
+    error('Couldn’t load the trailer','Check your connection and try again.',true)
   }
 }
 async function start(){
@@ -169,21 +158,18 @@ async function start(){
   try{
     const bin=atob(keyString.replace(/-/g,'+').replace(/_/g,'/')+'=')
     key=await crypto.subtle.importKey('raw',Uint8Array.from(bin,c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+    const bytes=Uint8Array.from(atob(launch),c=>c.charCodeAt(0))
+    const invite=new TextDecoder().decode(await openBytes(bytes))
+    const url=new URL(invite)
+    if(url.origin!==location.origin||!/^#[0-9a-f]{32}$/.test(url.hash))throw Error('Invalid game link')
+    playNow.href=url.href
+    playNow.hidden=false
   }catch{locked();return}
-  quality.value=(matchMedia('(max-width: 900px)').matches||navigator.connection?.saveData||navigator.connection?.effectiveType==='3g')?'720':'1080'
-  if(!navigator.share)share.querySelector('span').textContent='Copy link'
   await load()
 }
-share.onclick=async()=>{
-  const url=location.href
-  if(navigator.share){
-    try{await navigator.share({title:'Growth Marketing Mania',url});return}catch(e){if(e.name==='AbortError')return}
-  }
-  try{await navigator.clipboard.writeText(url);note('Trailer link copied')}
-  catch{prompt('Copy this trailer link',url)}
-}
 cover.onclick=play
-quality.onchange=load
+film.onended=()=>playNow.classList.add('finish')
+film.onplay=()=>playNow.classList.remove('finish')
 el('retry').onclick=load
 window.addEventListener('hashchange',()=>location.reload())
 start()
