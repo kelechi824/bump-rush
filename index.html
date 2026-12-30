@@ -7,11 +7,30 @@
 <title>Growth Marketing Mania · Race Lobby</title>
 <style>body{background:#15174c;color:white;font:700 20px system-ui;display:grid;place-items:center;min-height:90vh;text-align:center}a{color:#ffe342}</style>
 </head><body>
-<div><h1>Growth Marketing Mania</h1><a href="./v141/">Open the race lobby</a></div>
+<div><h1>Growth Marketing Mania</h1><p>Opening the race lobby…</p></div>
 <script>
-const lobby=new URL('./v141/',location.href)
-lobby.search=location.search
-lobby.searchParams.set('v','141')
-lobby.hash=location.hash
-location.replace(lobby.href)
+async function latestEdition(fallback,timeout=4000){
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),timeout)
+  try{
+    const res=await fetch('./latest.json?t='+Date.now(),{
+      cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal
+    })
+    if(res.ok){
+      const {edition}=await res.json()
+      if(typeof edition==='string'&&/^[1-9]\d*$/.test(edition))return edition
+    }
+  }catch{
+    // A transient network failure should not prevent playing the available build.
+  }finally{clearTimeout(timer)}
+  return fallback
+}
+latestEdition('142').then(current=>{
+  const lobby=new URL('./v'+current+'/',location.href)
+  lobby.search=location.search
+  lobby.searchParams.delete('v')
+  lobby.searchParams.set('latest','1')
+  lobby.hash=location.hash
+  location.replace(lobby.href)
+})
 </script></body></html>

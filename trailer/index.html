@@ -162,7 +162,14 @@ async function start(){
     const invite=new TextDecoder().decode(await openBytes(bytes))
     const url=new URL(invite)
     if(url.origin!==location.origin||!/^#[0-9a-f]{32}$/.test(url.hash))throw Error('Invalid game link')
-    playNow.href=url.href
+    // Existing trailer links unlock an older, numbered invite. Keep its
+    // mode, ride and private fragment, and let the game select the release.
+    const game=new URL('../',location.href)
+    for(const name of ['mode','ride']){
+      if(url.searchParams.has(name))game.searchParams.set(name,url.searchParams.get(name))
+    }
+    game.hash=url.hash
+    playNow.href=game.href
     playNow.hidden=false
   }catch{locked();return}
   await load()
