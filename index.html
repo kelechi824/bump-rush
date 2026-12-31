@@ -25,7 +25,7 @@ async function latestEdition(fallback,timeout=4000){
   }finally{clearTimeout(timer)}
   return fallback
 }
-latestEdition('145').then(current=>{
+latestEdition('146').then(current=>{
   const lobby=new URL('./v'+current+'/',location.href)
   lobby.search=location.search
   lobby.searchParams.delete('v')
